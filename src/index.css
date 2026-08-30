@@ -1,0 +1,249 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    font-size: 16.5px;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #fafafa;
+    color: #18181b;
+    font-size: 1rem;
+    line-height: 1.6;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+  
+  .dark body,
+  html.dark body {
+    background-color: #08090d;
+    color: #f4f4f5;
+  }
+  
+  h1, h2, h3, .font-heading {
+    font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+/* Dynamic Typography Theme Support */
+[data-font="outfit"] h1,
+[data-font="outfit"] h2,
+[data-font="outfit"] h3,
+[data-font="outfit"] .font-heading {
+  font-family: 'Outfit', system-ui, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+[data-font="space-grotesk"] h1,
+[data-font="space-grotesk"] h2,
+[data-font="space-grotesk"] h3,
+[data-font="space-grotesk"] .font-heading {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  letter-spacing: -0.035em;
+}
+
+[data-font="sora"] h1,
+[data-font="sora"] h2,
+[data-font="sora"] h3,
+[data-font="sora"] .font-heading {
+  font-family: 'Sora', system-ui, sans-serif;
+  letter-spacing: -0.03em;
+}
+
+[data-font="inter"] h1,
+[data-font="inter"] h2,
+[data-font="inter"] h3,
+[data-font="inter"] .font-heading {
+  font-family: 'Inter', system-ui, sans-serif;
+  letter-spacing: -0.035em;
+}
+
+/* Subtle architectural grid pattern */
+.bg-grid-subtle {
+  background-size: 32px 32px;
+  background-image: 
+    linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+}
+
+.dark .bg-grid-subtle,
+html.dark .bg-grid-subtle {
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+}
+
+.bg-dot-matrix {
+  background-image: radial-gradient(rgba(0, 0, 0, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.dark .bg-dot-matrix,
+html.dark .bg-dot-matrix {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+}
+
+/* Glass & Card styles */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.dark .glass-panel,
+html.dark .glass-panel {
+  background: rgba(18, 20, 29, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-panel-hover {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel-hover:hover {
+  background: rgba(244, 244, 245, 0.95);
+  border-color: rgba(0, 0, 0, 0.16);
+  transform: translateY(-2px);
+}
+
+.dark .glass-panel-hover:hover,
+html.dark .glass-panel-hover:hover {
+  background: rgba(24, 27, 39, 0.85);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f4f4f5;
+}
+
+.dark ::-webkit-scrollbar-track,
+html.dark ::-webkit-scrollbar-track {
+  background: #08090d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d4d4d8;
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb,
+html.dark ::-webkit-scrollbar-thumb {
+  background: #27272a;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a1a1aa;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover,
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
+
+/* ==========================================================================
+   Print Optimization for Clean, Professional PDF Curriculum Vitae (CV)
+   ========================================================================== */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm 15mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+    font-size: 10.5pt !important;
+    line-height: 1.45 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Hide app navigation, footers, main page background elements during print */
+  nav, footer, main, .no-print, [id="projects"], [id="skills"], [id="experience"], [id="certifications"], [id="contact"] {
+    display: none !important;
+  }
+
+  /* Reset modal overlay to static document flow */
+  .resume-modal-backdrop {
+    position: static !important;
+    inset: auto !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    z-index: auto !important;
+  }
+
+  .resume-modal-container {
+    max-width: 100% !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    display: block !important;
+  }
+
+  .resume-print-body {
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    max-height: none !important;
+    color: #111827 !important;
+    background: #ffffff !important;
+    display: block !important;
+  }
+
+  /* Ensure text colors, headers, and borders print cleanly in solid grayscale */
+  .resume-print-body h1,
+  .resume-print-body h2,
+  .resume-print-body h3,
+  .resume-print-body h4,
+  .resume-print-body p,
+  .resume-print-body span,
+  .resume-print-body strong,
+  .resume-print-body li {
+    color: #111827 !important;
+  }
+
+  .resume-print-body a {
+    color: #111827 !important;
+    text-decoration: none !important;
+  }
+
+  .resume-print-body .border-b,
+  .resume-print-body .border-t,
+  .resume-print-body hr {
+    border-color: #cbd5e1 !important;
+  }
+
+  .resume-section {
+    page-break-inside: avoid;
+    break-inside: avoid;
+    margin-bottom: 1rem !important;
+  }
+}
+
